@@ -5,10 +5,10 @@
 // i^-1 = -i), a complex power, sine and cosine (sin² + cos² = 1), and
 // division by a divisor near the overflow limit, which Smith's algorithm
 // keeps finite.
-import std.debug.assert;
+import std.panicking;
 import complex;
-import std.math.complex;
-import std.math.float;
+import std.num.complex;
+import std.num.f64;
 
 def near(a: &complex<f64>, re: f64, im: f64): bool {
     let want: complex<f64> = complex.new(re, im);

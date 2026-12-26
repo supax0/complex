@@ -1,13 +1,12 @@
 // Elementary functions of complex numbers: the modulus and the argument, the
 // polar form, exp, ln, the square root, powers, sine and cosine. The numbers
-// are std's (std.math.complex: `complex<f64>`), which has their arithmetic and
+// are std's (std.num.complex: `complex<f64>`), which has their arithmetic and
 // their conjugate. The functions follow their usual principal branches: the
 // argument is in (-pi, pi], and the square root and the logarithm cut the
 // plane along the negative real axis. The modulus uses hypot, so it does not
 // overflow for large components.
-استورد المكتبة.رياضيات.عشري;
-استورد المكتبة.رياضيات.مثلثات;
-استورد المكتبة.رياضيات.مركب;
+استورد المكتبة.أعداد.عائم64;
+استورد المكتبة.أعداد.مركب;
 
 // الحقيقي + التخيلي·i.
 عرف مركب(الحقيقي: ع64، التخيلي: ع64): عدد_مركب<ع64> { أرجع عدد_مركب.جديد(الحقيقي، التخيلي); }
