@@ -102,3 +102,31 @@ def division_near_the_limits(): unit {
     let back: complex<f64> = inv * b;
     assert(near(&back, 1.0, 0.0));
 }
+
+def root_is(re: f64, im: f64, want_re: f64, want_im: f64): unit {
+    let z: complex<f64> = complex.new(re, im);
+    let root: complex<f64> = complex_sqrt(&z);
+    assert(abs_f64(root.re() - want_re) <= want_re * 0.000000000000001);
+    assert(abs_f64(root.im() - want_im) <= abs_f64(want_im) * 0.000000000000001);
+}
+
+@@test
+def the_square_root_of_huge_and_tiny_numbers(): unit {
+    root_is(1.0e308, 1.0e308, 1.09868411346781e154, 4.55089860562227e153);
+    root_is(-1.0e308, -1.0e308, 4.55089860562227e153, -1.09868411346781e154);
+    root_is(1.0e-320, 0.0, 9.99994433575849e-161, 0.0);
+    root_is(0.0, 5.0e-324, 1.5717277847026288e-162, 1.5717277847026288e-162);
+}
+
+@@test
+def the_square_root_of_infinities(): unit {
+    let infinity: f64 = infinity_f64();
+    let up: complex<f64> = complex.new(1.0, infinity);
+    assert(complex_sqrt(&up) == complex.new(infinity, infinity));
+    let right: complex<f64> = complex.new(infinity, -1.0);
+    assert(complex_sqrt(&right) == complex.new(infinity, 0.0));
+    let left: complex<f64> = complex.new(-infinity, -1.0);
+    assert(complex_sqrt(&left) == complex.new(0.0, -infinity));
+    let nothing: complex<f64> = complex.new(infinity - infinity, 1.0);
+    assert(complex_is_nan(&complex_sqrt(&nothing)));
+}
